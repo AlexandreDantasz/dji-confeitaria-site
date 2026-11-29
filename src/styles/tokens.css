@@ -1,0 +1,123 @@
+/* =========================================================================
+   DESIGN TOKENS — fonte única de verdade visual.
+   Para alterar a identidade, edite este arquivo (ver docs/design-system.md).
+   Contrastes validados (WCAG 2.2 AA) estão anotados ao lado de cada par.
+   ========================================================================= */
+:root {
+  /* ---------- Cor: marca (rosa protagonista) ---------- */
+  --pink-500: #f91868;      /* Primary Pink — decorativo, ícones, formas, texto ≥ 24px */
+  --pink-600: #d3094f;      /* Primary Pink Deep — fundo de CTA. Branco sobre ele: 5.4:1 ✔ */
+  --pink-700: #a8063f;      /* hover/pressed do CTA */
+  --pink-300: #f99bbd;      /* Soft Pink — formas, arcos */
+  --pink-100: #ffd5e3;      /* Pastel Pink — superfícies. Burgundy sobre ele: 9.3:1 ✔ */
+  --pink-50:  #fff7fa;      /* Off White — fundo base */
+  --burgundy: #65152f;      /* texto de destaque / títulos. Sobre off-white: 12.6:1 ✔ */
+  --ink:      #171217;      /* Soft Black — texto principal. Sobre off-white: 18:1 ✔ */
+  --ink-soft: #5c4a52;      /* texto secundário. Sobre off-white: 8.2:1 ✔ */
+  --white:    #ffffff;
+
+  /* ---------- Cor: semânticas ---------- */
+  --success: #1f7a4d;       /* sobre branco 5.3:1 ✔ */
+  --success-bg: #e6f4ec;
+  --warning: #8a5a00;       /* sobre branco 5.9:1 ✔ — usado para "sob consulta" */
+  --warning-bg: #fff3d6;
+  --danger:  #b3261e;       /* sobre branco 6.3:1 ✔ */
+  --danger-bg: #fdecea;
+  --info-bg: #f3eef8;
+
+  /* ---------- Superfícies & linhas ---------- */
+  --surface: var(--white);
+  --surface-raised: #fffbfd;
+  --surface-sunken: #fdeef4;
+  --line: rgba(101, 21, 47, 0.14);
+  --line-strong: rgba(101, 21, 47, 0.32);
+  --scrim: rgba(23, 18, 23, 0.48);
+
+  /* ---------- Tipografia ---------- */
+  --font-display: 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala fluida (mobile 320px → desktop 1440px) */
+  --fs-xs:   0.8125rem;                                   /* 13 */
+  --fs-sm:   0.875rem;                                    /* 14 */
+  --fs-base: 1rem;                                        /* 16 */
+  --fs-md:   clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);  /* 17–19 */
+  --fs-lg:   clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20–24 */
+  --fs-xl:   clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);      /* 24–36 */
+  --fs-2xl:  clamp(2rem, 1.4rem + 2.8vw, 3.5rem);         /* 32–56 */
+  --fs-hero: clamp(2.5rem, 1.2rem + 6.4vw, 6.5rem);       /* 40–104 */
+
+  --fw-regular: 450;
+  --fw-medium: 600;
+  --fw-bold: 750;
+  --fw-display: 800;
+
+  --lh-tight: 0.95;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --tracking-display: -0.035em;
+
+  /* ---------- Espaçamento (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+  --container: 1240px;
+
+  /* ---------- Raios ---------- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras (difusas, nunca duras) ---------- */
+  --shadow-sm: 0 1px 2px rgba(101, 21, 47, 0.06), 0 2px 8px rgba(101, 21, 47, 0.05);
+  --shadow-md: 0 8px 24px rgba(101, 21, 47, 0.10);
+  --shadow-lg: 0 24px 60px rgba(101, 21, 47, 0.16);
+  --shadow-cta: 0 10px 24px -8px rgba(211, 9, 79, 0.55);
+
+  /* ---------- Alvos de toque (Fitts / Apple HIG) ---------- */
+  --tap-min: 44px;
+  --tap-cta: 56px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* orgânico — principal */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+  --dur-expand: 860ms;
+
+  /* ---------- Breakpoints (referência; usados em @media) ----------
+     sm 480px · md 768px · lg 1024px · xl 1280px                     */
+
+  /* ---------- Safe areas ---------- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --header-h: 64px;
+  --z-header: 30;
+  --z-overlay: 50;
+  --z-drawer: 60;
+  --z-toast: 80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-expand: 1ms;
+  }
+}

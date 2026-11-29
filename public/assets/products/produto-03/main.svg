@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<!-- ILUSTRAÇÃO DEMONSTRATIVA — substituir pela foto/recorte real do produto -->
+<defs>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#EAF2DF" stop-opacity=".82"/><stop offset=".45" stop-color="#EAF2DF"/><stop offset="1" stop-color="#EAF2DF" stop-opacity=".7"/></linearGradient>
+<radialGradient id="t" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#F6F1E1" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="400" cy="640" rx="250" ry="52" fill="#D9CFAF"/>
+<path d="M170 330 V610 A230 50 0 0 0 630 610 V330 Z" fill="url(#b)"/>
+<rect x="170" y="520" width="460" height="46" fill="#CFE0BE"/>
+<ellipse cx="400" cy="330" rx="230" ry="62" fill="#F6F1E1"/>
+<ellipse cx="400" cy="330" rx="230" ry="62" fill="url(#t)"/>
+<path d="M170 330 q0 40 14 60 q14 22 22 -4 q8 -26 20 10 q14 46 26 0 q10 -36 24 4 q12 30 22 -2 q12 -32 26 14 q14 40 26 -6 q10 -30 24 8 q14 34 26 -4 q12 -28 24 12 q14 40 26 -4 q12 -34 24 2 q14 30 26 -6 q10 -24 24 10 q12 30 22 -6 q10 -26 14 -38 A230 62 0 0 1 170 330 Z" fill="#B9D49C"/>
+<circle cx="400" cy="300" r="40" fill="#F6F1E1"/><ellipse cx="350" cy="310" rx="14" ry="9" fill="#6E9A4F"/><ellipse cx="450" cy="312" rx="14" ry="9" fill="#87B465"/><ellipse cx="400" cy="262" rx="14" ry="9" fill="#6E9A4F"/><ellipse cx="300" cy="330" rx="10" ry="7" fill="#87B465"/><ellipse cx="500" cy="330" rx="10" ry="7" fill="#6E9A4F"/>
+</svg>

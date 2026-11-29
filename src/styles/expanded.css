@@ -1,0 +1,448 @@
+/* ============================ EXPANDED PRODUCT (fullscreen) ============================ */
+.xp {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+}
+.xp__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 80% at 30% 35%, var(--p-bg) 0%, var(--p-deep) 100%);
+  will-change: clip-path;
+}
+.xp__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.xp__layout {
+  min-height: 100%;
+}
+
+.xp__visual {
+  display: grid;
+  place-items: center;
+  height: 44svh;
+  min-height: 260px;
+  padding: calc(var(--safe-top) + 60px) var(--gutter) var(--space-4);
+}
+.xp__stage {
+  position: relative;
+  width: min(74vw, calc(44svh - 80px), 420px);
+  min-width: 180px;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+.xp__shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -4%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 8, 16, 0.32), transparent);
+  z-index: -1;
+}
+
+/* Sequência de frames */
+.frame-seq {
+  position: relative;
+  width: 100%;
+}
+.frame-seq__poster,
+.frame-seq__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.frame-seq__poster {
+  filter: drop-shadow(0 24px 30px rgba(40, 10, 20, 0.2));
+}
+.frame-seq__canvas {
+  opacity: 0;
+}
+.frame-seq[data-status='playing'] .frame-seq__canvas {
+  opacity: 1;
+}
+.frame-seq[data-status='playing'] .frame-seq__poster {
+  opacity: 0;
+}
+.frame-seq__progress {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: -18px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+.frame-seq__bar {
+  display: block;
+  height: 100%;
+  background: var(--p-ink, var(--burgundy));
+  transform-origin: left;
+  transition: transform var(--dur-fast) linear;
+}
+
+/* Painel de informações */
+.xp__info {
+  position: relative;
+  background: var(--pink-50);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -12px 40px rgba(40, 10, 20, 0.12);
+  transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-slow) var(--ease-out);
+}
+.xp.is-opening .xp__info {
+  opacity: 0;
+  translate: 0 40px;
+}
+.xp.is-opening .xp__close {
+  opacity: 0;
+}
+.xp.is-open .reveal {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.xp__close {
+  position: fixed;
+  z-index: 2;
+  top: calc(var(--safe-top) + 12px);
+  left: calc(var(--safe-left) + 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 0 16px 0 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+  box-shadow: var(--shadow-sm);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* ---------- Detalhes ---------- */
+.details {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--gutter) 0;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.details__eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-600);
+}
+.details__name {
+  margin-top: var(--space-2);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  color: var(--burgundy);
+}
+.details__headline {
+  margin-top: var(--space-3);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+}
+.details__story {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--fs-md);
+}
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+.notes li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-sm);
+  color: var(--burgundy);
+}
+.details__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.details__lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+
+/* Personalização */
+.customize {
+  display: grid;
+  gap: var(--space-5);
+}
+.customize__group {
+  display: grid;
+  gap: var(--space-4);
+}
+.customize__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--burgundy);
+}
+.customize__fields {
+  display: grid;
+  gap: var(--space-5);
+}
+.customize__group--collapsible {
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.customize__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  cursor: pointer;
+  list-style: none;
+}
+.customize__summary::-webkit-details-marker {
+  display: none;
+}
+.customize__count {
+  margin-left: auto;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.customize__chev {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+details[open] > .customize__summary .customize__chev {
+  transform: rotate(180deg);
+}
+details[open] > .customize__fields {
+  padding-bottom: var(--space-5);
+  animation: rise var(--dur-base) var(--ease-out);
+}
+
+/* Relacionados */
+.related__title {
+  font-size: var(--fs-md);
+  margin-bottom: var(--space-3);
+}
+.related__list {
+  display: grid;
+  gap: var(--space-2);
+}
+.related__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: left;
+}
+.related__item img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--pink-100);
+}
+.related__item span {
+  display: grid;
+}
+.related__item small {
+  color: var(--ink-soft);
+}
+
+/* Barra de compra — sticky na zona do polegar */
+.buybar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--space-3) var(--gutter) calc(var(--space-3) + var(--safe-bottom));
+  background: var(--white); /* opaco: nada do conteúdo rolando aparece atrás do preço */
+  box-shadow: 0 -1px 0 var(--line), 0 -12px 30px rgba(40, 10, 20, 0.08);
+}
+.buybar__price {
+  display: grid;
+  line-height: 1.2;
+}
+.buybar__label {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+.buybar__total {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+  animation: price-tick var(--dur-base) var(--ease-out);
+}
+@keyframes price-tick {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+.buybar__pending {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--warning);
+}
+.buybar__cta {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.buybar__err {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--danger);
+}
+
+/* ---------- Desktop: 58% visual / 42% informações ---------- */
+@media (min-width: 1024px) {
+  .xp__layout {
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+  }
+  .xp__visual {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: var(--space-8);
+  }
+  .xp__stage {
+    width: min(44vw, 76svh, 680px);
+  }
+  .xp__info {
+    margin: var(--space-4) var(--space-4) var(--space-4) 0;
+    border-radius: var(--radius-lg);
+    min-height: calc(100svh - var(--space-6));
+  }
+  .xp.is-opening .xp__info {
+    translate: 60px 0;
+  }
+  .details {
+    padding: var(--space-7) var(--space-6) 0;
+  }
+  .buybar {
+    margin: 0 calc(var(--space-6) * -1);
+    padding: var(--space-4) var(--space-6);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+/* ---------- Modo cover: o vídeo ocupa toda a área visual, sem máscara ---------- */
+.frame-seq--cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.frame-seq--cover .frame-seq__poster,
+.frame-seq--cover .frame-seq__canvas {
+  object-fit: cover;
+  object-position: var(--focus-pos, 50% 50%);
+  filter: none;
+}
+.frame-seq--cover .frame-seq__progress {
+  bottom: 48px;
+}
+.xp--cover .xp__visual {
+  position: relative;
+  /* no celular a altura acompanha a largura para não cortar as laterais do vídeo 16:9 */
+  height: clamp(300px, 96vw, 58svh);
+  padding: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+.xp--cover .xp__info {
+  margin-top: calc(var(--radius-lg) * -1);
+}
+@media (min-width: 1024px) {
+  .xp--cover .xp__visual {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .xp--cover .xp__info {
+    margin: 0;
+    border-radius: 0;
+    min-height: 100svh;
+    box-shadow: none;
+  }
+  .xp--cover.is-opening .xp__info {
+    translate: 40px 0;
+  }
+  .xp--cover .buybar {
+    border-radius: 0;
+  }
+}
+
+/* ---------- Cortina de marca (saída da experiência) ---------- */
+.curtain {
+  --curve: min(34vh, 40vw);
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast) + 1);
+  overflow: hidden;
+  pointer-events: none;
+}
+.curtain__panel {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(var(--curve) * -1);
+  width: calc(100vw + var(--curve) * 2);
+  /* bordas laterais em elipse: a frente da faixa chega curva e suave, nunca como um corte reto */
+  border-radius: var(--curve) / 50%;
+  background:
+    radial-gradient(60% 70% at 50% 45%, #fdeef2 0%, transparent 70%),
+    linear-gradient(180deg, #fbe5ea 0%, #f8dbe2 100%);
+  box-shadow: 0 0 80px 10px rgba(211, 9, 79, 0.08);
+  transform: translateX(-100%);
+  will-change: transform;
+}
+.curtain__logo {
+  position: absolute;
+  top: 50%;
+  /* centro da tela dentro de uma faixa que começa em -curve */
+  left: calc(var(--curve) + 50vw);
+  width: clamp(140px, 22vw, 220px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
