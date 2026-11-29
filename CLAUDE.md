@@ -9,6 +9,11 @@ carrinho → orçamento enviado pelo WhatsApp. Sem backend, sem banco, sem IA em
 - Validar sempre com: typecheck + `npm test` + build + olhar no navegador (Edge em
   `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` funciona com puppeteer-core fora do projeto).
 
+## Repositório e deploy
+- GitHub: `AlexandreDantasz/dji-confeitaria-site` (público). Push na `main` publica no GitHub Pages
+  (https://alexandredantasz.github.io/dji-confeitaria-site/) via `.github/workflows/deploy.yml`, só se typecheck+testes+build passarem.
+- Commit/push só quando o usuário pedir.
+
 ## Regras de negócio (não negociáveis)
 - **Nunca inventar** preço, ingrediente, alergênico, peso, prazo, depoimento, avaliação ou desconto. Dado faltando = `[A DEFINIR]`/`[EXEMPLO]` ou perguntar.
 - Produtos `produto-01..05` ainda são **demonstrativos** (`isDemo: true`): textos e preços são exemplo; só as mídias de 01 e 02 são reais.

@@ -1,3 +1,10 @@
+# Publicação
+
+## GitHub Pages (automático)
+Todo push na `main` dispara `.github/workflows/deploy.yml`: `npm ci` → typecheck → testes → build → publica `dist/`.
+Se algum teste falhar, nada é publicado. Endereço: https://alexandredantasz.github.io/dji-confeitaria-site/
+Acompanhe em *Actions* no GitHub (ou `gh run list`). Também dá para rodar manualmente (*Run workflow*).
+
 # Publicação em hospedagem convencional
 
 O build é 100% estático. Node.js só é necessário na sua máquina para gerar a pasta `dist/`.
