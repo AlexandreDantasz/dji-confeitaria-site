@@ -56,4 +56,5 @@ carrinho → orçamento enviado pelo WhatsApp. Sem backend, sem banco, sem IA em
 
 ## Pendências conhecidas
 - Dados reais dos produtos (nomes, preços, ingredientes); itens `[A DEFINIR]` em `site-config.ts` e seção "Sobre".
+- **LGPD:** preencher os itens `[A DEFINIR]` de `siteConfig.privacy` (razão social, CNPJ/CPF, endereço, e-mail, encarregado, retenção, vigência) — a política em `src/components/legal/PrivacyPolicy.tsx` lê dali; guardar autorização escrita do responsável para a foto/vídeo do bolo com nome de criança (produto-06). Site sem cookies/rastreamento: não incluir analytics/pixel sem atualizar a política.
 - Lighthouse/LCP/INP/CLS ainda não medidos. Testes em iPhone/Android físicos e leitor de tela.

@@ -2,6 +2,7 @@ import { siteConfig } from '../../config/site-config';
 import { useStore } from '../../hooks/useStore';
 import { todayPlusDays } from '../../utils/format';
 import { Icon } from '../ui/Icon';
+import { openPrivacyPolicy } from '../legal/PrivacyPolicy';
 
 /**
  * Dados do pedido em dois blocos curtos: o essencial para a confeitaria responder
@@ -15,6 +16,16 @@ export function CheckoutForm() {
 
   return (
     <div className="checkout">
+      {/* aviso no momento da coleta (LGPD art. 9º): o que acontece com o que a pessoa digitar */}
+      <p className="checkout__privacy">
+        <Icon name="info" size={16} />
+        <span>
+          Tudo é opcional. Os dados ficam só neste aparelho e chegam até nós apenas quando você envia pelo WhatsApp.{' '}
+          <button type="button" className="link-btn" onClick={openPrivacyPolicy}>
+            Política de privacidade
+          </button>
+        </span>
+      </p>
       <section className="checkout__block" aria-labelledby="co-when">
         <h3 id="co-when" className="checkout__title">Quando e como?</h3>
 

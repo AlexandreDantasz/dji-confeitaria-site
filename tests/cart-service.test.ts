@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addLine, describeSelections, lineIdFor, removeLine, replaceLine, restoreCart, setQuantity } from '../src/services/cart-service';
+import { addLine, describeSelections, isStale, lineIdFor, removeLine, replaceLine, restoreCart, setQuantity } from '../src/services/cart-service';
 import { cake } from './fixtures';
 
 describe('cart-service', () => {
@@ -60,5 +60,20 @@ describe('cart-service', () => {
     const d = describeSelections(cake, { tamanho: 'p', add: ['a', 'c'], cor: 'rosa' });
     expect(d.find((x) => x.fieldId === 'tamanho')?.value).toBe('Pequeno (10 fatias)');
     expect(d.find((x) => x.fieldId === 'add')?.value).toBe('Morangos, Caixa presente');
+  });
+});
+
+describe('privacidade: expiração dos dados salvos no aparelho', () => {
+  const day = 24 * 60 * 60 * 1000;
+  const now = Date.UTC(2026, 10, 30);
+  it('expira depois do prazo sem uso', () => {
+    expect(isStale(now - 31 * day, now, 30)).toBe(true);
+  });
+  it('mantém dentro do prazo', () => {
+    expect(isStale(now - 29 * day, now, 30)).toBe(false);
+  });
+  it('sem registro de uso não apaga às cegas', () => {
+    expect(isStale(null, now, 30)).toBe(false);
+    expect(isStale(Number.NaN, now, 30)).toBe(false);
   });
 });

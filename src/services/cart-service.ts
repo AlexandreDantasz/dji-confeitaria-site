@@ -114,6 +114,20 @@ export function lineNeedsReview(line: CartLine, product: Product): boolean {
 
 // ---------------------------------------------------------------- persistence
 
+/** Dados guardados no aparelho expiram após `days` sem uso (minimização — LGPD art. 6º, III). */
+export function isStale(lastUse: number | null | undefined, now: number, days: number): boolean {
+  if (typeof lastUse !== 'number' || !Number.isFinite(lastUse)) return false; // sem registro: dado anterior ao controle, não apaga às cegas
+  return now - lastUse > days * 24 * 60 * 60 * 1000;
+}
+
+export function removeKeys(keys: string[]): void {
+  try {
+    keys.forEach((k) => globalThis.localStorage?.removeItem(k));
+  } catch {
+    /* storage bloqueado: nada salvo, nada a apagar */
+  }
+}
+
 export function loadJSON<T>(key: string): T | null {
   try {
     const raw = globalThis.localStorage?.getItem(key);
