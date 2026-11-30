@@ -11,6 +11,9 @@ import './styles/cart.css';
 import './styles/sections.css';
 import App from './App';
 import { StoreProvider } from './hooks/useStore';
+import { initInputModality } from './hooks/a11y';
+
+initInputModality();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

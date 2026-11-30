@@ -14,6 +14,8 @@ const paths: Record<string, string> = {
   info: 'M12 16v-5m0-3h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
   chevron: 'm6 9 6 6 6-6',
   truck: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  play: 'M8 5.5v13l10.5-6.5L8 5.5Z',
+  pause: 'M9 5v14M15 5v14',
   sparkle: 'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6',
 };
 

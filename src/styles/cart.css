@@ -162,6 +162,11 @@
   align-items: center;
   gap: 4px var(--space-2);
 }
+.cart-item__links {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
 
 /* Resumo */
 .summary {
@@ -234,7 +239,8 @@
   gap: 4px;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--info-bg);
+  /* família rosa da marca (antes lilás, de outro sistema) */
+  background: var(--surface-sunken);
   font-size: var(--fs-xs);
   color: var(--ink-soft);
 }
@@ -267,6 +273,8 @@
 .drawer__foot {
   flex: none;
   display: grid;
+  /* a coluna nunca passa da largura da gaveta (o botão do WhatsApp não cabia em 390px) */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5) calc(var(--space-4) + var(--safe-bottom));
   background: var(--white);
@@ -275,11 +283,13 @@
 }
 .drawer__total {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
 }
 .drawer__summary {
+  min-width: 0;
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--ink);
@@ -302,8 +312,11 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }
-.drawer__total-value small {
-  display: block;
+.drawer__pending {
+  flex-basis: 100%;
+  margin-top: -6px;
+  text-align: right;
+  text-wrap: balance;
   font-family: var(--font-body);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
@@ -404,4 +417,11 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   color: var(--ink-soft);
+}
+
+/* botão de envio: quebra em duas linhas se precisar, com o ícone sempre visível */
+.drawer__foot .btn--whatsapp {
+  white-space: normal;
+  text-align: center;
+  padding-inline: var(--space-4);
 }

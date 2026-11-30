@@ -42,3 +42,6 @@ export function snapTarget(pos: number, velocity: number, startPos: number): num
 }
 
 export const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+
+/** Curva da troca automática: arranca e pousa devagar — o movimento "desliza" em vez de saltar. */
+export const easeInOutQuart = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);

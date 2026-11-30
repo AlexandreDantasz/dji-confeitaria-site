@@ -3,8 +3,8 @@
  * O carrinho guarda o mínimo necessário (produto, seleções, quantidade). Preços, nomes e imagens
  * são SEMPRE derivados do catálogo atual via pricing-engine — impossível divergir entre telas.
  */
-import type { Product, Selections } from '../types/product';
-import { MAX_QUANTITY, MIN_QUANTITY, isFieldVisible, normalizeSelections, validateSelections } from './pricing-engine';
+import type { Product, SelectionValue, Selections } from '../types/product';
+import { MAX_QUANTITY, MIN_QUANTITY, initialSelections, isFieldVisible, normalizeSelections, validateSelections } from './pricing-engine';
 
 export interface CartLine {
   lineId: string;
@@ -142,12 +142,26 @@ export interface SelectionLine {
   group: string;
 }
 
-/** Descreve as escolhas do cliente em linguagem natural — mesma fonte para carrinho e mensagem. */
+function sameSelection(a: SelectionValue | undefined, b: SelectionValue | undefined): boolean {
+  if (Array.isArray(a) || Array.isArray(b)) {
+    const x = Array.isArray(a) ? a : [];
+    const y = Array.isArray(b) ? b : [];
+    return x.length === y.length && x.every((v) => y.includes(v));
+  }
+  return a === b;
+}
+
+/**
+ * Descreve as escolhas do cliente em linguagem natural — mesma fonte para carrinho e mensagem.
+ * Opcional que ficou no padrão (ex.: embalagem "Padrão") não aparece: não foi escolha do cliente.
+ */
 export function describeSelections(product: Product, selections: Selections): SelectionLine[] {
   const out: SelectionLine[] = [];
+  const defaults = initialSelections(product);
   for (const f of product.customization) {
     if (!isFieldVisible(f, selections)) continue;
     const v = selections[f.id];
+    if (!f.required && defaults[f.id] !== undefined && sameSelection(v, defaults[f.id])) continue;
     let value = '';
     if (f.type === 'single' || f.type === 'multiple') {
       const ids = Array.isArray(v) ? v : typeof v === 'string' ? [v] : [];

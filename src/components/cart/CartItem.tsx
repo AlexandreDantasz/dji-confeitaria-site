@@ -55,12 +55,15 @@ export function CartItem({ item }: { item: MessageItem }) {
         </p>
         <div className="cart-item__actions">
           <QuantityStepper value={line.quantity} onChange={(q) => changeQty(line.lineId, q)} label={`Quantidade de ${product.name}`} size="sm" />
-          <button type="button" className="text-btn" onClick={edit}>
-            <Icon name="edit" size={16} /> Editar
-          </button>
-          <button type="button" className="text-btn text-btn--danger" onClick={() => remove(line.lineId)} aria-label={`Remover ${product.name}`}>
-            <Icon name="trash" size={16} /> Remover
-          </button>
+          {/* Editar e Remover andam juntos: se faltar largura, descem como par, nunca um sozinho */}
+          <span className="cart-item__links">
+            <button type="button" className="text-btn" onClick={edit} aria-label={`Editar ${product.name}`}>
+              <Icon name="edit" size={16} /> Editar
+            </button>
+            <button type="button" className="text-btn text-btn--danger" onClick={() => remove(line.lineId)} aria-label={`Remover ${product.name}`}>
+              <Icon name="trash" size={16} /> Remover
+            </button>
+          </span>
         </div>
       </div>
     </li>

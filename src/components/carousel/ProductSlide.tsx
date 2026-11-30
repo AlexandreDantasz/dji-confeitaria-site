@@ -41,9 +41,6 @@ export const ProductSlide = forwardRef<HTMLElement, Props>(function ProductSlide
         style={{ '--p-bg': p.bg, '--p-deep': p.bgDeep, '--p-ink': p.ink, '--p-accent': p.accent } as React.CSSProperties}
       >
         {product.media.hasBackground && (
-          <div className="slide__plate-bg" aria-hidden="true" style={{ backgroundImage: `url(${assetUrl(product.media.main)})` }} />
-        )}
-        {product.media.hasBackground && (
           <img
             ref={imgRef}
             className="slide__plate"

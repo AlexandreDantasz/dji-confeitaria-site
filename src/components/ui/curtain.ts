@@ -13,9 +13,9 @@ const COVER_MS = 560;
 const HOLD_MS = 240;
 const REVEAL_MS = 640;
 
-export const LOGO_SRC = 'assets/brand/logo.webp';
+export const LOGO_SRC = 'assets/brand/logo.svg';
 /** Símbolo "Dji" sem a assinatura — para tamanhos pequenos (header). */
-export const LOGO_MARK_SRC = 'assets/brand/logo-mark.webp';
+export const LOGO_MARK_SRC = 'assets/brand/logo-mark.svg';
 
 /** Pré-carrega a logo para a cortina nunca aparecer vazia. */
 export function preloadCurtain() {

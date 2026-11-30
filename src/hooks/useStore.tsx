@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { siteConfig } from '../config/site-config';
 import {
   addLine,
+  lineIdFor,
   loadJSON,
   removeLine,
   replaceLine,
@@ -10,7 +11,7 @@ import {
   setQuantity,
   type CartLine,
 } from '../services/cart-service';
-import { quoteCart, quoteLine, type CartQuote } from '../services/pricing-engine';
+import { normalizeSelections, quoteCart, quoteLine, type CartQuote } from '../services/pricing-engine';
 import { ProductService } from '../services/product-service';
 import type { CheckoutInfo, MessageItem } from '../services/whatsapp-message-builder';
 import type { Product, Selections } from '../types/product';
@@ -44,7 +45,8 @@ interface StoreValue {
   items: MessageItem[];
   cart: CartQuote;
   count: number;
-  addToCart: (p: Product, s: Selections, qty: number) => void;
+  /** adiciona e devolve a função que desfaz esta adição. `silent`: sem aviso (a tela já mostra o estado). */
+  addToCart: (p: Product, s: Selections, qty: number, opts?: { silent?: boolean }) => () => void;
   updateLine: (lineId: string, p: Product, s: Selections, qty: number) => void;
   changeQty: (lineId: string, qty: number) => void;
   remove: (lineId: string) => void;
@@ -126,15 +128,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     items,
     cart,
     count: lines.reduce((s, l) => s + l.quantity, 0),
-    addToCart: (p, s, qty) => {
+    addToCart: (p, s, qty, opts) => {
       setLines((l) => addLine(l, p, s, qty));
       setBump((b) => b + 1);
-      notify({
-        message: `${p.name} adicionado ao orçamento.`,
-        tone: 'success',
-        kind: 'cart',
-        action: { label: 'Ver orçamento', run: () => setDrawerOpen(true) },
-      });
+      const lineId = lineIdFor(p, normalizeSelections(p, s));
+      const undo = () =>
+        setLines((l) => {
+          const line = l.find((x) => x.lineId === lineId);
+          if (!line) return l;
+          return line.quantity > qty ? setQuantity(l, lineId, line.quantity - qty) : removeLine(l, lineId);
+        });
+      // Nielsen #3: sempre há como desfazer — no aviso, ou na própria tela quando ela já mostra o estado
+      if (!opts?.silent) {
+        notify({ message: `${p.name} adicionado ao orçamento.`, tone: 'success', kind: 'cart', action: { label: 'Desfazer', run: undo } });
+      }
+      return undo;
     },
     updateLine: (lineId, p, s, qty) => {
       setLines((l) => replaceLine(l, lineId, p, s, qty));

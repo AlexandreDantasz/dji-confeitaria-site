@@ -14,8 +14,7 @@ export function ProductGrid() {
     <section id="catalogo" className="section catalog" aria-labelledby="catalog-title">
       <div className="container">
         <header className="section__head">
-          <p className="eyebrow">Catálogo</p>
-          <h2 id="catalog-title" className="section__title">Escolha o sabor do seu momento</h2>
+          <h2 id="catalog-title" className="section__title">Título de exemplo</h2>
         </header>
         <CategoryFilter value={category} onChange={setCategory} />
         <p className="sr-only" aria-live="polite">{`${products.length} produtos exibidos`}</p>
@@ -35,17 +34,21 @@ function ProductCard({ product: p }: { product: Product }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const defaults = initialSelections(p);
-  // Adição rápida somente quando o padrão já forma um pedido válido (sem escolhas obrigatórias pendentes)
-  const quickAdd = p.availability === 'available' && validateSelections(p, defaults, 1).length === 0 && p.customization.every((f) => !f.required || defaults[f.id] !== undefined);
-  // só chama de "Personalizar" quando há algo além de observações para escolher
-  const canCustomize = p.customization.some((f) => f.role !== 'notes');
+  // Adição rápida só quando não há decisão obrigatória: o site nunca escolhe tamanho/sabor pelo cliente.
+  const firstRequired = p.customization.find((f) => f.required);
+  const quickAdd = p.availability === 'available' && !firstRequired && validateSelections(p, defaults, 1).length === 0;
+  // o botão diz o que falta decidir ("Escolher tamanho"); sem decisão pendente, só abre os detalhes
+  const openLabel = p.availability !== 'unavailable' && firstRequired ? `Escolher ${firstRequired.label.toLowerCase()}` : 'Ver detalhes';
   const open = () => setOpenProduct({ product: p, origin: { container: mediaRef.current, image: imgRef.current, returnFocus: btnRef.current } });
 
   return (
     <li className="card">
       <div ref={mediaRef} className={`card__media ${p.media.hasBackground ? 'card__media--plate' : ''}`} style={{ background: `radial-gradient(120% 90% at 50% 20%, ${p.palette.bg}, ${p.palette.bgDeep})` }}>
         <img ref={imgRef} src={assetUrl(p.media.main)} alt={p.media.alt} width={p.media.width} height={p.media.height} loading="lazy" decoding="async" />
-        {p.availability === 'on-request' && <span className="card__badge">Disponibilidade a confirmar</span>}
+        {p.availability === 'on-request' && <span className="card__badge">
+            <span className="card__badge-long">Disponibilidade sob consulta</span>
+            <span className="card__badge-short" aria-hidden="true">Sob consulta</span>
+          </span>}
         {p.isDemo && <span className="demo-tag">Exemplo</span>}
       </div>
       <div className="card__body">
@@ -65,7 +68,7 @@ function ProductCard({ product: p }: { product: Product }) {
             </button>
           ) : (
             <button type="button" className="btn btn--soft btn--sm" onClick={open} tabIndex={-1} aria-hidden="true">
-              {canCustomize ? 'Personalizar' : 'Ver detalhes'}
+              {openLabel}
             </button>
           )}
         </div>

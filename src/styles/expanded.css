@@ -102,7 +102,7 @@
   opacity: 0;
   translate: 0 40px;
 }
-.xp.is-opening .xp__close {
+.xp.is-opening .xp__bar {
   opacity: 0;
 }
 .xp.is-open .reveal {
@@ -116,11 +116,31 @@
   }
 }
 
-.xp__close {
+/* Barra do topo: Voltar à esquerda, orçamento à direita. Quando o texto rola por baixo (celular),
+   ganha um fundo sólido na cor do produto — os botões nunca ficam sobre as letras. */
+.xp__bar {
   position: fixed;
   z-index: 2;
-  top: calc(var(--safe-top) + 12px);
-  left: calc(var(--safe-left) + 12px);
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right, 0px) + 12px) 12px calc(var(--safe-left) + 12px);
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.xp__bar > * {
+  pointer-events: auto;
+}
+.xp__bar.is-scrolled {
+  background-color: color-mix(in srgb, var(--pink-50) 94%, var(--p-bg));
+  box-shadow: 0 6px 18px -10px rgba(101, 21, 47, 0.28);
+}
+.xp__close,
+.xp__cart {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -131,7 +151,33 @@
   color: var(--ink);
   font-weight: var(--fw-bold);
   box-shadow: var(--shadow-sm);
-  transition: opacity var(--dur-base) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.xp__close:hover,
+.xp__cart:hover {
+  background: var(--white);
+}
+.xp__close:active,
+.xp__cart:active {
+  transform: scale(0.97);
+}
+.xp__cart {
+  padding: 0 14px;
+}
+.xp__cart-badge {
+  position: static;
+  margin-left: 2px;
+}
+@media (min-width: 1024px) {
+  /* desktop: a barra fica só sobre a coluna do vídeo (58%), nunca sobre o texto que rola à direita */
+  .xp__bar {
+    right: auto;
+    width: 58%;
+  }
+  .xp__bar.is-scrolled {
+    background-color: transparent;
+    box-shadow: none;
+  }
 }
 
 /* ---------- Detalhes ---------- */
@@ -142,15 +188,18 @@
   max-width: 640px;
   margin-inline: auto;
 }
-.details__eyebrow {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--pink-600);
+/* categoria abaixo do título (não é rótulo acima dele) */
+.details__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-soft);
 }
 .details__name {
-  margin-top: var(--space-2);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-display);
   line-height: 1;
@@ -169,19 +218,12 @@
   color: var(--ink-soft);
   font-size: var(--fs-md);
 }
-.notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: var(--space-2);
-}
-.notes li {
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  box-shadow: inset 0 0 0 1px var(--line);
+/* notas de sabor: texto descritivo (ink suave), não destaque vinho — não podem parecer link */
+.details__notes {
   font-size: var(--fs-sm);
-  color: var(--burgundy);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
 }
 .details__facts {
   display: flex;
@@ -191,11 +233,24 @@
 }
 .details__lead {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
   width: 100%;
   font-size: var(--fs-sm);
+  line-height: 1.45;
   color: var(--ink-soft);
+}
+.details__lead svg {
+  flex: none;
+  /* alinha o ícone ao meio da primeira linha (1.45 × 14px ≈ 20px) */
+  margin-top: 1px;
+  color: var(--burgundy);
+}
+.details__allergens strong {
+  color: var(--ink);
+}
+.details__more-title {
+  margin-bottom: var(--space-1);
 }
 
 /* Personalização */
@@ -232,7 +287,22 @@
 .customize__summary::-webkit-details-marker {
   display: none;
 }
+/* grupos recolhíveis: mesma escala dos rótulos de campo ("Tamanho"), não de título de seção */
+.customize__heading {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.customize__group--collapsible .customize__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+}
+.customize__contents {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
 .customize__count {
+  flex: none;
   margin-left: auto;
   font-size: var(--fs-sm);
   color: var(--ink-soft);
@@ -255,30 +325,8 @@ details[open] > .customize__fields {
 }
 .related__list {
   display: grid;
-  gap: var(--space-2);
-}
-.related__item {
-  display: flex;
-  align-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
   gap: var(--space-3);
-  width: 100%;
-  padding: 8px;
-  border-radius: var(--radius-md);
-  background: var(--white);
-  box-shadow: inset 0 0 0 1px var(--line);
-  text-align: left;
-}
-.related__item img {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
-  background: var(--pink-100);
-}
-.related__item span {
-  display: grid;
-}
-.related__item small {
-  color: var(--ink-soft);
 }
 
 /* Barra de compra — sticky na zona do polegar */
@@ -325,6 +373,33 @@ details[open] > .customize__fields {
 .buybar__cta {
   grid-column: 1 / -1;
   width: 100%;
+}
+.buybar__incart,
+.buybar__note {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--space-1) * -1);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.buybar__note {
+  text-align: center;
+  font-size: var(--fs-xs);
+}
+.buybar__incart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.buybar__incart svg {
+  flex: none;
+  color: var(--success, #1f7a4d);
+}
+.buybar__incart strong {
+  color: var(--ink);
+}
+.buybar__incart .text-btn {
+  margin-left: auto;
+  min-height: 36px;
 }
 .buybar__err {
   grid-column: 1 / -1;
@@ -445,4 +520,29 @@ details[open] > .customize__fields {
   width: clamp(140px, 22vw, 220px);
   height: auto;
   transform: translate(-50%, -50%);
+}
+
+.details__line {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.details__line strong {
+  color: var(--ink);
+}
+
+/* Celular: barra de compra mais baixa (o espaço é das escolhas) */
+@media (max-width: 1023px) {
+  .buybar {
+    gap: var(--space-2) var(--space-3);
+    padding-top: var(--space-2);
+  }
+  .buybar__total {
+    font-size: var(--fs-md);
+  }
+  .buybar__incart,
+  .buybar__note {
+    margin-top: 0;
+  }
 }

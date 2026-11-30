@@ -62,7 +62,9 @@ export function buildWhatsAppMessage(items: MessageItem[], cart: CartQuote, info
     push('', SEP, '', `*PRODUTO ${pad2(i + 1)}*`, `Nome: ${product.name}`);
     if (size) push(`Tamanho: ${size.value}`);
     else if (product.servings || product.weight) push(`Tamanho: ${[product.weight, product.servings].filter(Boolean).join(' · ')}`);
-    push(`Quantidade: ${quote.quantity}`, `Valor base: ${formatBRL(quote.basePrice)}`);
+    push(`Quantidade: ${quote.quantity}`);
+    // "Valor base" só quando difere do unitário (sem adicionais as duas linhas repetiam o mesmo número)
+    if (quote.basePrice !== quote.unitPrice) push(`Valor base: ${formatBRL(quote.basePrice)}`);
 
     if (variations.length) push('', 'Variações:', ...variations.map((d) => `- ${d.label}: ${sanitize(d.value, 200)}`));
     if (priced.length) {

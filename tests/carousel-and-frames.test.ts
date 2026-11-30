@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { slideVisual, snapTarget, wrapOffset } from '../src/components/carousel/carousel-math';
+import { easeInOutQuart, slideVisual, snapTarget, wrapOffset } from '../src/components/carousel/carousel-math';
 import { frameUrls, priorityOrder, shouldUseStaticFallback } from '../src/components/animations/frame-loader';
 import type { FrameSequenceConfig } from '../src/types/product';
 
@@ -37,6 +37,16 @@ describe('carousel-math', () => {
 const cfg = (frameCount: number, extra: Partial<FrameSequenceConfig> = {}): FrameSequenceConfig => ({
   basePath: 'assets/animations/produto-01/', prefix: 'frame_', extension: 'webp', padLength: 4,
   frameCount, startFrame: 1, fps: 24, mode: 'loop', loop: true, poster: null, ...extra,
+});
+
+describe('carousel-math: troca automática', () => {
+  it('easeInOutQuart é simétrica e começa/termina parada', () => {
+    expect(easeInOutQuart(0)).toBe(0);
+    expect(easeInOutQuart(1)).toBe(1);
+    expect(easeInOutQuart(0.5)).toBeCloseTo(0.5);
+    expect(easeInOutQuart(0.1)).toBeLessThan(0.01);
+    expect(1 - easeInOutQuart(0.9)).toBeLessThan(0.01);
+  });
 });
 
 describe('frame-sequence', () => {

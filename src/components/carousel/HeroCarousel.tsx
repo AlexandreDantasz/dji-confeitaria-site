@@ -3,12 +3,16 @@ import { siteConfig } from '../../config/site-config';
 import { useStore } from '../../hooks/useStore';
 import { prefersReducedMotion } from '../../hooks/a11y';
 import { ProductService } from '../../services/product-service';
-import { easeOutCubic, mod, slideVisual, snapTarget, wrapOffset } from './carousel-math';
+import { easeInOutQuart, easeOutCubic, mod, slideVisual, snapTarget, wrapOffset } from './carousel-math';
 import { ProductSlide } from './ProductSlide';
 import { Icon } from '../ui/Icon';
 
 const DRAG_THRESHOLD = 6; // px antes de considerar arrasto (preserva cliques)
 const SNAP_MS = 520;
+/** Tempo de cada produto na troca automática (a barrinha do ponto ativo mostra o andamento). */
+const AUTOPLAY_MS = 5200;
+/** Duração da troca automática: mais lenta e simétrica que a resposta a um gesto. */
+const AUTOPLAY_GLIDE_MS = 1150;
 
 export function HeroCarousel() {
   const real = ProductService.featured();
@@ -37,6 +41,10 @@ export function HeroCarousel() {
       el.style.opacity = String(v.opacity);
       el.style.zIndex = String(v.z);
       el.style.setProperty('--focus', v.focus.toFixed(3));
+      // deslocamento com sinal (−1 esquerda … 1 direita): alimenta o parallax interno da foto e do nome
+      const off = Math.max(-1.5, Math.min(1.5, v.x));
+      el.style.setProperty('--offset', off.toFixed(4));
+      el.style.setProperty('--offset-abs', Math.abs(off).toFixed(4));
       el.dataset.side = v.x < -0.5 ? 'left' : v.x > 0.5 ? 'right' : 'center';
     });
     const idx = mod(Math.round(pos.current), n);
@@ -61,7 +69,7 @@ export function HeroCarousel() {
   }, [measure]);
 
   const animateTo = useCallback(
-    (target: number) => {
+    (target: number, glide?: { ms: number; ease: (t: number) => number }) => {
       cancelAnimationFrame(anim.current);
       const from = pos.current;
       if (prefersReducedMotion() || from === target) {
@@ -70,10 +78,11 @@ export function HeroCarousel() {
         return;
       }
       const t0 = performance.now();
-      const dur = Math.min(SNAP_MS, 260 + Math.abs(target - from) * 260);
+      const dur = glide?.ms ?? Math.min(SNAP_MS, 260 + Math.abs(target - from) * 260);
+      const ease = glide?.ease ?? easeOutCubic;
       const step = (now: number) => {
         const t = Math.min(1, (now - t0) / dur);
-        pos.current = from + (target - from) * easeOutCubic(t);
+        pos.current = from + (target - from) * ease(t);
         paint();
         if (t < 1) anim.current = requestAnimationFrame(step);
       };
@@ -150,6 +159,31 @@ export function HeroCarousel() {
     }
   };
 
+  // ---------------------------------------------------------------- troca automática
+  // O relógio é a animação CSS da barrinha do ponto ativo: pausar a animação pausa a troca (hover, foco,
+  // arrasto, fora da tela, produto aberto ou botão de pausa) e o tempo retoma de onde parou.
+  const [reducedMotion] = useState(prefersReducedMotion);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [inView, setInView] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+  const autoplay = R > 1 && !reducedMotion && !userPaused;
+  const holding = hovered || focusWithin || !inView || !!openProduct;
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const onAutoplayTick = (e: React.AnimationEvent) => {
+    if (e.animationName !== 'dot-progress' || !autoplay) return;
+    animateTo(Math.round(pos.current) + 1, { ms: AUTOPLAY_GLIDE_MS, ease: easeInOutQuart });
+  };
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (openProduct) return;
     if (e.key === 'ArrowRight') {
@@ -200,11 +234,16 @@ export function HeroCarousel() {
   return (
     <section
       id="top"
-      className={`hero ${expandedHere ? 'is-expanded' : ''}`}
+      ref={sectionRef}
+      className={`hero ${expandedHere ? 'is-expanded' : ''} ${autoplay ? 'is-autoplay' : ''} ${holding ? 'is-holding' : ''}`}
       aria-roledescription="carrossel"
       aria-label="Produtos em destaque"
-      style={{ '--tint': activeProduct.palette.bg, '--tint-deep': activeProduct.palette.bgDeep } as React.CSSProperties}
+      style={{ '--tint': activeProduct.palette.bg, '--tint-deep': activeProduct.palette.bgDeep, '--autoplay-ms': `${AUTOPLAY_MS}ms` } as React.CSSProperties}
       onKeyDown={onKeyDown}
+      onFocus={() => setFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false);
+      }}
     >
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__tint" />
@@ -218,6 +257,8 @@ export function HeroCarousel() {
       <div
         ref={trackRef}
         className="hero__track"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -246,7 +287,7 @@ export function HeroCarousel() {
         <button type="button" className="round-btn" onClick={() => go(-1)} aria-label="Produto anterior">
           <Icon name="arrow-left" />
         </button>
-        <div className="dots" role="group" aria-label="Escolher produto">
+        <div className="dots" role="group" aria-label="Escolher produto" onAnimationEnd={onAutoplayTick}>
           {real.map((p, i) => (
             <button
               key={p.id}
@@ -261,9 +302,20 @@ export function HeroCarousel() {
         <button type="button" className="round-btn" onClick={() => go(1)} aria-label="Próximo produto">
           <Icon name="arrow-right" />
         </button>
+        {!reducedMotion && (
+          <button
+            type="button"
+            className="round-btn round-btn--quiet"
+            onClick={() => setUserPaused((v) => !v)}
+            aria-label={userPaused ? 'Retomar troca automática dos produtos' : 'Pausar troca automática dos produtos'}
+          >
+            <Icon name={userPaused ? 'play' : 'pause'} size={18} />
+          </button>
+        )}
       </div>}
 
-      <p className="sr-only" aria-live="polite">
+      {/* girando sozinho, o anúncio fica desligado (padrão ARIA de carrossel); com foco ou pausa volta a anunciar */}
+      <p className="sr-only" aria-live={autoplay && !holding ? 'off' : 'polite'}>
         {`Produto ${realActive + 1} de ${R}: ${activeProduct.name}`}
       </p>
     </section>

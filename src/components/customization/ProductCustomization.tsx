@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { siteConfig } from '../../config/site-config';
-import { choicePriceLabel, isFieldVisible, type ValidationIssue } from '../../services/pricing-engine';
+import { choicePriceLabel, initialSelections, isFieldVisible, type ValidationIssue } from '../../services/pricing-engine';
 import type { CustomizationField, FieldGroup, Product, Selections, SelectionValue } from '../../types/product';
 import { formatBRL, todayPlusDays } from '../../utils/format';
 import { Icon } from '../ui/Icon';
@@ -24,6 +24,7 @@ const GROUPS: { id: FieldGroup; title: string; defaultOpen: boolean }[] = [
 export function ProductCustomization({ product, selections, onChange, issues, attempt }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const issueFor = (id: string) => issues.find((i) => i.fieldId === id)?.message;
+  const defaults = useMemo(() => initialSelections(product), [product]);
 
   // Após tentativa inválida: abre grupos com erro e foca o primeiro campo inválido (Nielsen #9)
   useEffect(() => {
@@ -37,11 +38,18 @@ export function ProductCustomization({ product, selections, onChange, issues, at
   return (
     <div ref={rootRef} className="customize">
       {GROUPS.map((g) => {
-        const fields = product.customization.filter((f) => f.group === g.id && isFieldVisible(f, selections));
+        // todo obrigatório sobe para o 1º bloco: "Personalize"/extras ficam só com o que pode ser pulado
+        const groupOf = (f: CustomizationField) => (f.required ? 'essentials' : f.group);
+        const fields = product.customization.filter((f) => groupOf(f) === g.id && isFieldVisible(f, selections));
         if (!fields.length) return null;
         const hasError = fields.some((f) => issueFor(f.id));
-        const filled = fields.filter((f) => hasValue(selections[f.id])).length;
-        const title = g.id === 'essentials' && product.customizationIntro ? product.customizationIntro : g.title;
+        // só conta o que o cliente mudou: um padrão automático (ex.: embalagem "Padrão") não é escolha dele
+        const filled = fields.filter((f) => hasValue(selections[f.id]) && !sameValue(selections[f.id], defaults[f.id])).length;
+        // a introdução do produto vira o título do 1º grupo — exceto se repetir o título de outro grupo
+        const norm = (s: string) => s.trim().replace(/[.!]+$/, '').toLowerCase();
+        const intro = product.customizationIntro;
+        const introRepeats = !!intro && GROUPS.some((o) => o.id !== g.id && norm(o.title) === norm(intro));
+        const title = g.id === 'essentials' && intro && !introRepeats ? intro : g.title;
         const body = (
           <div className="customize__fields">
             {fields.map((f) => (
@@ -60,7 +68,11 @@ export function ProductCustomization({ product, selections, onChange, issues, at
         return (
           <details key={g.id} className="customize__group customize__group--collapsible" data-has-error={hasError}>
             <summary className="customize__summary">
-              <span className="customize__title">{title}</span>
+              <span className="customize__heading">
+                <span className="customize__title">{title}</span>
+                {/* o que tem dentro, sem precisar abrir */}
+                <span className="customize__contents">{fields.map((f) => f.label).join(', ')}</span>
+              </span>
               <span className="customize__count">{filled ? `${filled} escolhido${filled > 1 ? 's' : ''}` : 'opcional'}</span>
               <Icon name="chevron" size={18} className="customize__chev" />
             </summary>
@@ -70,6 +82,15 @@ export function ProductCustomization({ product, selections, onChange, issues, at
       })}
     </div>
   );
+}
+
+function sameValue(a: SelectionValue, b: SelectionValue): boolean {
+  if (Array.isArray(a) || Array.isArray(b)) {
+    const x = Array.isArray(a) ? a : [];
+    const y = Array.isArray(b) ? b : [];
+    return x.length === y.length && x.every((v) => y.includes(v));
+  }
+  return a === b;
 }
 
 function hasValue(v: SelectionValue): boolean {
@@ -105,11 +126,13 @@ function Field({ field: f, value, onChange, error }: { field: CustomizationField
       <fieldset className="field" aria-invalid={!!error} aria-describedby={describedBy} tabIndex={-1}>
         <legend className="field__label">{label}</legend>
         {helper}
-        <div className={`chips ${f.choices?.some((c) => c.meta) ? 'chips--cards' : ''}`}>
+        <div className={`chips ${f.choices?.some((c) => c.meta) ? 'chips--cards' : ''} ${f.choices?.length === 3 ? 'chips--3' : ''}`}>
           {f.choices?.map((c) => {
             const checked = selected.includes(c.id);
             const disabled = c.available === false || (!checked && atMax);
-            const price = choicePriceLabel(c, formatBRL);
+            // quando as vizinhas têm acréscimo, a opção sem acréscimo diz isso (cartões com a mesma altura e leitura)
+            const siblingsPriced = f.choices?.some((o) => o !== c && choicePriceLabel(o, formatBRL));
+            const price = choicePriceLabel(c, formatBRL) ?? (siblingsPriced && c.priceMode !== 'on-request' ? 'sem acréscimo' : null);
             return (
               <label key={c.id} className={`chip ${checked ? 'is-checked' : ''} ${disabled ? 'is-disabled' : ''}`}>
                 <input

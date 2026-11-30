@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { prefersReducedMotion, restoreFocus, useModal } from '../../hooks/a11y';
-import type { OpenProductState } from '../../hooks/useStore';
+import { useStore, type OpenProductState } from '../../hooks/useStore';
 import { assetUrl } from '../../services/product-service';
 import { ProductFrameSequence } from '../animations/ProductFrameSequence';
 import { Icon } from '../ui/Icon';
@@ -48,6 +48,17 @@ export function ExpandedProductView({ state, onRequestClose, closing, onClosed }
   const closeBtn = useRef<HTMLButtonElement>(null);
   const [phase, setPhase] = useState<'opening' | 'open' | 'closing'>('opening');
   const running = useRef<Animation[]>([]);
+  const { count, setDrawerOpen } = useStore();
+  // barra do topo ganha fundo quando o texto passa por baixo dela (celular: o visual rola junto)
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const el = scrollRef.current;
+    const vis = visualRef.current;
+    if (!el || !vis) return;
+    const onScroll = () => setScrolled(el.scrollTop > vis.offsetHeight - 72);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
 
   useModal(rootRef, true, onRequestClose);
 
@@ -190,10 +201,27 @@ export function ExpandedProductView({ state, onRequestClose, closing, onClosed }
           </div>
         </div>
       </div>
-      <button ref={closeBtn} type="button" className="xp__close" onClick={onRequestClose}>
-        <Icon name="arrow-left" size={20} />
-        <span>Voltar</span>
-      </button>
+      <div className={`xp__bar ${scrolled ? 'is-scrolled' : ''}`}>
+        <button ref={closeBtn} type="button" className="xp__close" onClick={onRequestClose}>
+          <Icon name="arrow-left" size={20} />
+          <span>Voltar</span>
+        </button>
+        {/* o orçamento fica a um toque daqui: o cabeçalho do site está coberto pela experiência */}
+        <button
+          type="button"
+          className="xp__cart"
+          onClick={() => setDrawerOpen(true)}
+          aria-label={`Abrir orçamento, ${count} ${count === 1 ? 'item' : 'itens'}`}
+        >
+          <Icon name="bag" size={20} />
+          <span className="xp__cart-label">Orçamento</span>
+          {count > 0 && (
+            <span key={count} className="cart-btn__badge xp__cart-badge" aria-hidden="true">
+              {count}
+            </span>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

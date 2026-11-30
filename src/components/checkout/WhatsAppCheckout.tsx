@@ -78,7 +78,12 @@ export function CheckoutFooter() {
   // qualquer mudança no orçamento volta ao estado "pronto para enviar"
   useEffect(() => setOpened(false), [message]);
 
-  const pending = cart.hasOnRequest || cart.deliveryPending || !checkout.fulfillment;
+  // diz o MOTIVO real do que falta somar (dados do motor, nenhum cálculo aqui); retirada = nada pendente de entrega
+  const pendingNotes = [
+    cart.hasOnRequest && 'personalizações sob consulta',
+    cart.deliveryPending && 'entrega a combinar',
+    !checkout.fulfillment && 'entrega, se houver',
+  ].filter(Boolean) as string[];
   const units = items.reduce((s, i) => s + i.quote.quantity, 0);
   const summary = [
     items.length === 1 ? items[0].product.name : `${units} itens`,
@@ -123,8 +128,9 @@ export function CheckoutFooter() {
             </div>
             <p className="drawer__total-value" aria-live="polite">
               {formatBRL(cart.total)}
-              {pending && <small>+ valores a confirmar</small>}
             </p>
+            {/* linha própria, largura inteira: o motivo do pendente nunca empurra o total para fora da tela */}
+            {pendingNotes.length > 0 && <p className="drawer__pending">+ {pendingNotes.join(' · ')}</p>}
           </div>
 
           {blocked && items.length > 0 && (

@@ -14,7 +14,8 @@ export function CartDrawer() {
 
   const close = () => {
     setDrawerOpen(false);
-    restoreFocus(document.querySelector<HTMLElement>('.cart-btn'));
+    // volta para a sacola que abriu: a da experiência do produto, se aberta; senão a do cabeçalho
+    restoreFocus(document.querySelector<HTMLElement>('.xp__cart') ?? document.querySelector<HTMLElement>('.cart-btn'));
   };
   useModal(ref, drawerOpen, close);
 

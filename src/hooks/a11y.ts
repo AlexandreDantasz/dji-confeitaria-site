@@ -73,6 +73,26 @@ export function useModal(ref: RefObject<HTMLElement | null>, active: boolean, on
   }, [active]);
 }
 
+/**
+ * Registra como a pessoa está navegando (toque/mouse x teclado) em <html data-modality>.
+ * O CSS só desenha o anel de foco no modo teclado — inclusive quando o foco é movido por código.
+ */
+export function initInputModality() {
+  const root = document.documentElement;
+  const set = (m: 'pointer' | 'keyboard') => {
+    if (root.dataset.modality !== m) root.dataset.modality = m;
+  };
+  window.addEventListener('pointerdown', () => set('pointer'), { capture: true, passive: true });
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter', ' ', 'Escape'].includes(e.key)) set('keyboard');
+    },
+    { capture: true },
+  );
+}
+
 /** Restaura o foco quando o elemento voltar a ser focável (após remoção de inert/animações). */
 export function restoreFocus(el: HTMLElement | null | undefined, tries = 12) {
   if (!el) return;

@@ -5,8 +5,8 @@
 import { siteConfig } from '../../config/site-config';
 import { whatsappBaseUrl, whatsappConfig } from '../../config/whatsapp-config';
 import { useStore } from '../../hooks/useStore';
-import { ProductService, assetUrl } from '../../services/product-service';
-import { formatBRL } from '../../utils/format';
+import { ProductService } from '../../services/product-service';
+import { PlateTile } from '../products/PlateTile';
 import { Icon } from '../ui/Icon';
 
 export function Occasions() {
@@ -15,29 +15,25 @@ export function Occasions() {
     <section id="ocasioes" className="section occasions" aria-labelledby="occ-title">
       <div className="container">
         <header className="section__head">
-          <p className="eyebrow">Ocasiões</p>
-          <h2 id="occ-title" className="section__title">Para cada celebração, um sabor</h2>
+          <h2 id="occ-title" className="section__title">Título de exemplo</h2>
         </header>
+        {/* cada ocasião é uma faixa de placas — a mesma linguagem do carrossel, não uma lista de miniaturas */}
         <ul className="occasions__list">
           {ProductService.occasions().map((o) => {
-            const items = ProductService.byOccasion(o.id).slice(0, 3);
+            // todos os produtos da ocasião numa faixa rolável; destaques e fotos reais primeiro
+            const rank = (p: { featured?: boolean; media: { hasBackground?: boolean } }) => (p.featured ? 0 : 2) + (p.media.hasBackground ? 0 : 1);
+            const items = [...ProductService.byOccasion(o.id)].sort((a, b) => rank(a) - rank(b));
             if (!items.length) return null;
             return (
               <li key={o.id} className="occasion">
-                <h3 className="occasion__title">{o.label}</h3>
-                <p className="occasion__desc">{o.description}</p>
-                <ul className="occasion__items">
+                <div className="occasion__intro">
+                  <h3 className="occasion__title">{o.label}</h3>
+                  <p className="occasion__desc">{o.description}</p>
+                </div>
+                <ul className="occasion__items" aria-label={`Produtos para ${o.label}`}>
                   {items.map((p) => (
                     <li key={p.id}>
-                      <button
-                        type="button"
-                        className="occasion__item"
-                        onClick={(e) => setOpenProduct({ product: p, origin: { container: null, image: null, returnFocus: e.currentTarget } })}
-                      >
-                        <img src={assetUrl(p.media.main)} alt="" width={48} height={48} loading="lazy" style={{ background: p.palette.bg }} />
-                        <span>{p.name}</span>
-                        <small>{formatBRL(p.basePrice)}</small>
-                      </button>
+                      <PlateTile product={p} onOpen={(el) => setOpenProduct({ product: p, origin: { container: null, image: null, returnFocus: el } })} />
                     </li>
                   ))}
                 </ul>
@@ -55,35 +51,35 @@ export function About() {
     <section id="sobre" className="section about" aria-labelledby="about-title">
       <div className="container about__grid">
         <div>
-          <p className="eyebrow">Sobre</p>
           <h2 id="about-title" className="section__title section__title--xl">
-            Cada bolo começa
+            Título de
             <br />
-            <em>por uma conversa.</em>
+            <em>exemplo.</em>
           </h2>
         </div>
         <div className="about__text">
-          <p className="placeholder-note">[A DEFINIR] História da confeitaria, quem faz, como trabalha. Substituir este texto pelo conteúdo real.</p>
+          {/* [A DEFINIR] História da confeitaria — substituir pelo texto real */}
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
           <ul className="values">
             <li>
               <Icon name="sparkle" />
               <div>
-                <strong>Feito sob encomenda</strong>
-                <span>Seu pedido é preparado para a sua data.</span>
+                <strong>Destaque de exemplo</strong>
+                <span>Texto de exemplo.</span>
               </div>
             </li>
             <li>
               <Icon name="edit" />
               <div>
-                <strong>Do seu jeito</strong>
-                <span>Tamanho, sabores, mensagem e decoração escolhidos por você.</span>
+                <strong>Destaque de exemplo</strong>
+                <span>Texto de exemplo.</span>
               </div>
             </li>
             <li>
               <Icon name="whatsapp" />
               <div>
-                <strong>Atendimento próximo</strong>
-                <span>Confirmamos cada detalhe pelo WhatsApp antes de produzir.</span>
+                <strong>Destaque de exemplo</strong>
+                <span>Texto de exemplo.</span>
               </div>
             </li>
           </ul>
@@ -127,8 +123,7 @@ export function Delivery() {
     <section id="duvidas" className="section faq" aria-labelledby="faq-title">
       <div className="container faq__grid">
         <div>
-          <p className="eyebrow">Entrega e dúvidas</p>
-          <h2 id="faq-title" className="section__title">Tudo claro antes do primeiro pedaço</h2>
+          <h2 id="faq-title" className="section__title">Título de exemplo</h2>
           <div className="delivery-card">
             <Icon name="truck" size={28} />
             <p>{siteConfig.delivery.summary}</p>

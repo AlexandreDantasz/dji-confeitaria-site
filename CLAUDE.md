@@ -19,6 +19,7 @@ carrinho → orçamento enviado pelo WhatsApp. Sem backend, sem banco, sem IA em
 - Produtos `produto-01..05` ainda são **demonstrativos** (`isDemo: true`): textos e preços são exemplo; só as mídias de 01 e 02 são reais.
 - Dinheiro é **centavos inteiros**. Todo cálculo passa por `src/services/pricing-engine.ts` — UI, carrinho e mensagem do WhatsApp nunca calculam por conta própria.
 - Opção sem preço definido = `priceMode: 'on-request'` ("sob consulta"), jamais exibida como grátis.
+- Campo **obrigatório** (tamanho, sabor…) começa **sem escolha**: `initialSelections` ignora `isDefault` nele; o site nunca decide pelo cliente. Padrão de opcional (ex.: embalagem "Padrão") não aparece no orçamento nem na mensagem.
 - WhatsApp `+55 85 8884-9937` (`558588849937`) **foi confirmado pelo dono** — 8 dígitos está correto, não questionar.
 - Orçamento ≠ pedido confirmado. Não esvaziar carrinho ao abrir o WhatsApp; não simular pagamento.
 - Tagline da marca: "Doce como a vida deve ser!" (`siteConfig.tagline`).
@@ -38,7 +39,7 @@ carrinho → orçamento enviado pelo WhatsApp. Sem backend, sem banco, sem IA em
 ## Mídia (vídeos → frames)
 - Vídeos brutos ficam em `videos_brutos/` (não vão para o build). Receitas ffmpeg em `docs/asset-guidelines.md`.
 - Produto com foto/vídeo **com fundo** usa `media.hasBackground: true` + `media.focus`:
-  - carrossel: placa vertical 1200×1600 (`main.webp`) em `cover`; em painel mais largo que 4:5, vira `contain` sobre a própria placa desfocada (container query);
+  - carrossel: placa vertical 1200×1600 (`main.webp`) em `cover`; em painel mais largo que 4:5, vira `contain` com laterais lisas em `palette.bg` (sem espelho desfocado; container query);
   - expandido: frames em `cover` ocupando toda a área visual. **Nunca** usar máscara/feather para imitar o contorno do produto.
   - Fundo da placa = faixas do vídeo **sem o bolo** esticadas e desfocadas (o quadro inteiro desfocado gera "bolo fantasma").
 - Frames: resolução cheia do vídeo, WebP q80, `fps` 15, `mode: 'once'` para narrativas (corte, vista explodida). Remover faixas pretas antes (`cropdetect`; atenção: vinheta escura ≠ faixa preta — use `limit=12`).
@@ -49,10 +50,10 @@ carrinho → orçamento enviado pelo WhatsApp. Sem backend, sem banco, sem IA em
 ## Design
 - Rosa é a identidade; tokens em `src/styles/tokens.css`. CTA usa `--pink-600` (#D3094F), não #F91868 (contraste).
 - Saída da experiência expandida = **cortina de marca** (`src/components/ui/curtain.ts`) com a logo; não voltar à animação inversa.
-- Logo: `assets/brand/logo.webp` (completa, cortina) e `logo-mark.webp` (só "Dji", header). Fonte atual é um PNG de 185 px — trocar quando o dono enviar SVG.
+- Logo vetorial (fonte: `videos_brutos/dji-logo-vetor-fiel-transparente.svg`) recolorida nos tokens: `assets/brand/logo.svg` (completa, cortina), `logo-mark.svg` (só "Dji", header) e `favicon.svg`. "Dji" = `--pink-600`, "CONFEITARIA" = `--burgundy`.
 - Seguir Nielsen, Fitts (alvos ≥ 44px, CTA 56px), Apple HIG e a skill `impeccable` (rodar `impeccable detect` nos arquivos de UI alterados).
 - Acessibilidade WCAG 2.2 AA: foco visível, `prefers-reduced-motion` (sem cortina/animação de frames), nada comunicado só por cor.
 
 ## Pendências conhecidas
 - Dados reais dos produtos (nomes, preços, ingredientes); itens `[A DEFINIR]` em `site-config.ts` e seção "Sobre".
-- Logo vetorial. Lighthouse/LCP/INP/CLS ainda não medidos. Testes em iPhone/Android físicos e leitor de tela.
+- Lighthouse/LCP/INP/CLS ainda não medidos. Testes em iPhone/Android físicos e leitor de tela.

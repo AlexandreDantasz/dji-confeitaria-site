@@ -32,7 +32,7 @@ export function CartSummary() {
       {cart.hasOnRequest && (
         <div className="summary__row summary__row--request">
           <dt>Personalizações sob consulta</dt>
-          <dd>a confirmar</dd>
+          <dd>sob consulta</dd>
         </div>
       )}
     </dl>

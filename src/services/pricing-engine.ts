@@ -72,6 +72,9 @@ export function isFieldVisible(field: CustomizationField, selections: Selections
 export function initialSelections(product: Product): Selections {
   const s: Selections = {};
   for (const f of product.customization) {
+    // Escolha obrigatória começa vazia: o site nunca decide tamanho/sabor pelo cliente
+    // (isDefault vale só para opcionais, ex.: embalagem "Padrão").
+    if (f.required && (f.type === 'single' || f.type === 'multiple')) continue;
     if (f.type === 'single') {
       const def = f.choices?.find((c) => c.isDefault && c.available !== false);
       if (def) s[f.id] = def.id;

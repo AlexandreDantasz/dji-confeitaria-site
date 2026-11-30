@@ -41,8 +41,9 @@
   background: #b9a3ac;
   box-shadow: none;
 }
+/* confirmação em vinho: o verde fica exclusivo do WhatsApp */
 .btn--primary.is-done {
-  background: var(--success);
+  background: var(--burgundy);
 }
 .btn--whatsapp {
   background: #146c43; /* branco sobre ele 6.4:1 ✔ (verde WhatsApp puro não passa AA) */
@@ -282,7 +283,7 @@ textarea.input {
   cursor: inherit;
 }
 .chip:has(input:focus-visible) {
-  outline: 3px solid var(--pink-600);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 .chip.is-checked {
@@ -420,7 +421,7 @@ textarea.input {
   color: var(--burgundy);
 }
 .segmented__opt:has(input:focus-visible) {
-  outline: 3px solid var(--pink-600);
+  outline: 3px solid var(--ink);
 }
 
 /* Disclosure (progressive disclosure com <details>) */
@@ -477,7 +478,8 @@ textarea.input {
   gap: var(--space-2);
   padding: 8px 8px 8px 16px;
   border-radius: var(--radius-md);
-  background: var(--ink);
+  /* vinho da marca (o preto era o único bloco escuro fora da paleta) */
+  background: var(--burgundy);
   color: var(--white);
   box-shadow: var(--shadow-lg);
   pointer-events: auto;
@@ -553,6 +555,11 @@ textarea.input {
   box-shadow: 0 1px 0 var(--line);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
+}
+/* backdrop-filter cria um bloco de contenção: o menu fixo (filho do header) ficaria do tamanho do header */
+.header.is-menu-open {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .header__inner {
   display: flex;
@@ -689,5 +696,60 @@ textarea.input {
   }
   .menu-btn {
     display: none;
+  }
+}
+
+/* ícones dentro de botões nunca encolhem (ex.: WhatsApp no botão de envio em 390px) */
+.btn svg {
+  flex: none;
+}
+
+/* Sacola do cabeçalho diz "Orçamento" em qualquer largura — o mesmo nome da sacola da tela do produto */
+@media (min-width: 0) {
+  .header .cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 0 14px 0 12px;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: var(--fw-bold);
+  }
+  .header .cart-btn__label {
+    display: inline;
+  }
+  .header .cart-btn__badge {
+    position: static;
+  }
+}
+
+/* seção atual no menu */
+.nav__link[aria-current='location'] {
+  color: var(--pink-700);
+}
+.nav__link[aria-current='location']::after {
+  transform: scaleX(1);
+}
+
+/* Menu móvel: links em cima, ações na zona do polegar */
+.menu-sheet {
+  display: flex;
+  flex-direction: column;
+}
+.menu-sheet__actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-bottom: calc(var(--safe-bottom) + var(--space-2));
+}
+
+/* 3 opções em cartão (ex.: P/M/G): 3 colunas também no celular — nenhuma fica sozinha na 2ª linha */
+.chips--cards.chips--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 479px) {
+  .chips--cards.chips--3 .chip {
+    padding: 12px 10px;
   }
 }

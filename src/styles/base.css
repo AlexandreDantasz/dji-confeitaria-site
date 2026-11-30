@@ -20,7 +20,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  /* âncoras param rente ao cabeçalho: nenhuma faixa da seção anterior aparece por baixo */
+  scroll-padding-top: var(--header-h);
 }
 html.scroll-locked {
   overflow: hidden;
@@ -103,11 +104,19 @@ button:disabled {
   color: var(--burgundy);
 }
 
-/* Foco sempre visível no teclado (WCAG 2.4.7 / 2.4.11) */
+/* Foco sempre visível no teclado (WCAG 2.4.7 / 2.4.11).
+   Cor tinta, não rosa: o rosa da marca é quase o vermelho do erro e um anel rosa parecia "ainda errado". */
 :focus-visible {
-  outline: 3px solid var(--pink-600);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 6px;
+}
+/* Toque/mouse: foco movido pelo site (abrir produto, gaveta, erro) não desenha anel.
+   O modo volta a "keyboard" na primeira tecla de navegação (ver initInputModality). */
+html[data-modality='pointer'] :focus-visible,
+html[data-modality='pointer'] .chip:has(input:focus-visible),
+html[data-modality='pointer'] .segmented__opt:has(input:focus-visible) {
+  outline: none;
 }
 
 .sr-only {

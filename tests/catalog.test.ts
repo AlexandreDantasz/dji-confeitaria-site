@@ -26,10 +26,17 @@ describe('catálogo', () => {
     expect(allProducts.filter((p) => p.featured && p.status === 'published').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('padrões só geram erro em campos obrigatórios sem valor padrão', () => {
+  it('padrões só geram erro em campos obrigatórios (que começam sem escolha)', () => {
     for (const p of allProducts) {
-      const requiredNoDefault = p.customization.filter((f) => f.required && !f.choices?.some((c) => c.isDefault)).map((f) => f.id);
-      validateSelections(p, initialSelections(p), 1).forEach((i) => expect(requiredNoDefault).toContain(i.fieldId));
+      const required = p.customization.filter((f) => f.required).map((f) => f.id);
+      validateSelections(p, initialSelections(p), 1).forEach((i) => expect(required).toContain(i.fieldId));
+    }
+  });
+
+  it('o site nunca pré-escolhe uma opção obrigatória', () => {
+    for (const p of allProducts) {
+      const s = initialSelections(p);
+      p.customization.filter((f) => f.required && (f.type === 'single' || f.type === 'multiple')).forEach((f) => expect(s[f.id]).toBeUndefined());
     }
   });
 });
