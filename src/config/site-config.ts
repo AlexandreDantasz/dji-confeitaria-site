@@ -51,7 +51,7 @@ export const siteConfig = {
   testimonials: [] as { name: string; text: string; source?: string }[],
 
   social: {
-    instagram: null as string | null,
+    instagram: 'https://www.instagram.com/djiconfeitaria/' as string | null,
   },
 
   /** Persistência local. Incrementar a versão invalida carrinhos com formato antigo. */

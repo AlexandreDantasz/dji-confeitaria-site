@@ -15,7 +15,7 @@ export function Occasions() {
     <section id="ocasioes" className="section occasions" aria-labelledby="occ-title">
       <div className="container">
         <header className="section__head">
-          <h2 id="occ-title" className="section__title">Título de exemplo</h2>
+          <h2 id="occ-title" className="section__title">Para cada momento especial</h2>
         </header>
         {/* cada ocasião é uma faixa de placas — a mesma linguagem do carrossel, não uma lista de miniaturas */}
         <ul className="occasions__list">
@@ -52,34 +52,33 @@ export function About() {
       <div className="container about__grid">
         <div>
           <h2 id="about-title" className="section__title section__title--xl">
-            Título de
+            Doce como a vida
             <br />
-            <em>exemplo.</em>
+            <em>deve ser!</em>
           </h2>
         </div>
         <div className="about__text">
-          {/* [A DEFINIR] História da confeitaria — substituir pelo texto real */}
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Na Dji Confeitaria, em Maracanaú-CE, cada receita, cada decoração e cada encomenda nascem do cuidado artesanal de Djianne Bezerra para fazer parte de aniversários, comemorações, conquistas e momentos que ficam guardados na memória.</p>
           <ul className="values">
             <li>
               <Icon name="sparkle" />
               <div>
-                <strong>Destaque de exemplo</strong>
-                <span>Texto de exemplo.</span>
+                <strong>Confeitaria artesanal</strong>
+                <span>Massas fofinhas, recheios generosos e acabamento feito com atenção a cada detalhe.</span>
               </div>
             </li>
             <li>
               <Icon name="edit" />
               <div>
-                <strong>Destaque de exemplo</strong>
-                <span>Texto de exemplo.</span>
+                <strong>Sob encomenda para a sua festa</strong>
+                <span>Bolos personalizados, fatias, brownies e doces preparados para o seu momento.</span>
               </div>
             </li>
             <li>
               <Icon name="whatsapp" />
               <div>
-                <strong>Destaque de exemplo</strong>
-                <span>Texto de exemplo.</span>
+                <strong>Atendimento próximo em Maracanaú</strong>
+                <span>Monte seu orçamento no site e combine todos os detalhes diretamente pelo WhatsApp.</span>
               </div>
             </li>
           </ul>
@@ -123,7 +122,7 @@ export function Delivery() {
     <section id="duvidas" className="section faq" aria-labelledby="faq-title">
       <div className="container faq__grid">
         <div>
-          <h2 id="faq-title" className="section__title">Título de exemplo</h2>
+          <h2 id="faq-title" className="section__title">Entrega & dúvidas frequentes</h2>
           <div className="delivery-card">
             <Icon name="truck" size={28} />
             <p>{siteConfig.delivery.summary}</p>

@@ -97,9 +97,15 @@
   font-size: 11px;
 }
 .slide__name {
+  /* teto por tela; abaixo dele, o nome inteiro cabe em ~2 linhas na largura da placa
+     (maiúsculas da Sora ≈ 0,72em por caractere → 2 linhas = 0,36em × nº de caracteres).
+     Sem isso, nomes longos viram 3+ linhas gigantes por cima do bolo. */
+  --name-max: clamp(2rem, 9.5vw, 4.25rem);
+  --name-fit: calc((var(--panel-w) - 2 * var(--space-4)) / (0.36 * var(--name-chars, 12)));
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: clamp(2rem, 9.5vw, 4.25rem);
+  font-size: max(1.5rem, min(var(--name-max), var(--name-fit)));
+  text-wrap: balance;
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
@@ -244,7 +250,7 @@
     --panel-w: min(48vw, 520px);
   }
   .slide__name {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    --name-max: clamp(2.5rem, 5vw, 4.5rem);
   }
 }
 @media (min-width: 1024px) {
@@ -254,6 +260,9 @@
   .slide__panel {
     /* +26px no topo: espaço reservado ao selo "Exemplo", que não pode encostar no nome */
     padding: calc(var(--space-6) + 26px) var(--space-6) var(--space-6);
+  }
+  .slide__name {
+    --name-fit: calc((var(--panel-w) - 2 * var(--space-6)) / (0.36 * var(--name-chars, 12)));
   }
 }
 @media (max-height: 640px) {
