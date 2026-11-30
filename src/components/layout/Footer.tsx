@@ -16,6 +16,7 @@ export function Footer() {
           <a href="#sobre">Sobre</a>
           <a href="#duvidas">Dúvidas</a>
           <a href={whatsappBaseUrl()} target="_blank" rel="noopener noreferrer">WhatsApp {whatsappConfig.displayPhone}</a>
+          <a href="#privacidade">Política de privacidade</a>
         </nav>
         <p className="footer__copy">© {new Date().getFullYear()} {siteConfig.brandName}</p>
       </div>

@@ -7,6 +7,7 @@ import { ExpandedProductView } from './components/products/ExpandedProductView';
 import { ProductGrid } from './components/products/ProductGrid';
 import { About, Delivery, Occasions, Testimonials } from './components/sections/Sections';
 import { Toaster } from './components/ui/Toaster';
+import { PrivacyPolicy } from './components/legal/PrivacyPolicy';
 import { useStore } from './hooks/useStore';
 import { preloadCurtain } from './components/ui/curtain';
 import { ProductService } from './services/product-service';
@@ -109,6 +110,7 @@ export default function App() {
         />
       )}
       <CartDrawer />
+      <PrivacyPolicy />
       <Toaster />
     </>
   );

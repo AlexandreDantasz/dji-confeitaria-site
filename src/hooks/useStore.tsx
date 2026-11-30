@@ -2,8 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { siteConfig } from '../config/site-config';
 import {
   addLine,
+  isStale,
   lineIdFor,
   loadJSON,
+  removeKeys,
   removeLine,
   replaceLine,
   restoreCart,
@@ -60,11 +62,21 @@ interface StoreValue {
   notify: (t: Omit<Toast, 'id'>) => void;
   dismiss: (id: number) => void;
   bump: number;
+  /** apaga orçamento e dados de contato deste aparelho (direito de eliminação, LGPD art. 18, VI) */
+  clearSavedData: () => void;
 }
 
 const StoreCtx = createContext<StoreValue | null>(null);
 
+const STORAGE_KEYS = [siteConfig.storage.cartKey, siteConfig.storage.checkoutKey, siteConfig.storage.lastUseKey];
+
+/** Antes de restaurar: dados salvos há mais tempo que o prazo de retenção são apagados do aparelho. */
+function expireStaleData() {
+  if (isStale(loadJSON<number>(siteConfig.storage.lastUseKey), Date.now(), siteConfig.privacy.localRetentionDays)) removeKeys(STORAGE_KEYS);
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
+  useState(expireStaleData); // roda uma vez, antes da restauração abaixo
   const restored = useRef(restoreCart(loadJSON(siteConfig.storage.cartKey), ProductService.byId));
   const [lines, setLines] = useState<CartLine[]>(restored.current.lines);
   const [checkout, setCheckoutState] = useState<CheckoutInfo>(() => loadJSON<CheckoutInfo>(siteConfig.storage.checkoutKey) ?? {});
@@ -74,12 +86,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [bump, setBump] = useState(0);
   const toastId = useRef(0);
 
+  // só grava quando há algo a guardar: visita sem orçamento não deixa dado nenhum no aparelho
+  const hasData = lines.length > 0 || Object.values(checkout).some((v) => v !== undefined && v !== '');
   useEffect(() => {
+    if (!hasData) return removeKeys(STORAGE_KEYS);
     saveJSON(siteConfig.storage.cartKey, lines);
-  }, [lines]);
-  useEffect(() => {
     saveJSON(siteConfig.storage.checkoutKey, checkout);
-  }, [checkout]);
+    saveJSON(siteConfig.storage.lastUseKey, Date.now());
+  }, [lines, checkout, hasData]);
 
   const dismiss = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const notify = useCallback(
@@ -169,6 +183,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     notify,
     dismiss,
     bump,
+    clearSavedData: () => {
+      setLines([]);
+      setCheckoutState({});
+      removeKeys(STORAGE_KEYS);
+      notify({ message: 'Seus dados foram apagados deste aparelho.', tone: 'success' });
+    },
   };
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;

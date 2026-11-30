@@ -58,5 +58,28 @@ export const siteConfig = {
   storage: {
     cartKey: 'dji.cart.v1',
     checkoutKey: 'dji.checkout.v1',
+    /** último uso (ms) — base da expiração automática dos dados salvos no aparelho */
+    lastUseKey: 'dji.lastUse.v1',
+  },
+
+  /**
+   * PRIVACIDADE (LGPD). Itens [A DEFINIR] precisam ser preenchidos pela confeitaria antes de considerar
+   * a política final. Nunca inventar CNPJ, endereço ou e-mail.
+   */
+  privacy: {
+    /** Dados salvos só no navegador do cliente são apagados após este tempo sem uso. */
+    localRetentionDays: 30,
+    /** Razão social / nome empresarial do controlador. */
+    controllerName: '[A DEFINIR] Razão social da confeitaria',
+    controllerDocument: '[A DEFINIR] CNPJ ou CPF do responsável',
+    controllerAddress: '[A DEFINIR] Endereço (cidade/UF basta, se não houver loja física)',
+    /** canal para pedidos sobre dados pessoais (art. 18 e 41 da LGPD) */
+    contactEmail: '[A DEFINIR] e-mail para assuntos de privacidade',
+    /** encarregado (DPO); agentes de pequeno porte podem só indicar o canal de contato */
+    dpoName: '[A DEFINIR] Nome do encarregado ou "não designado (agente de pequeno porte)"',
+    /** por quanto tempo a confeitaria guarda conversas e dados do pedido */
+    businessRetention: '[A DEFINIR] ex.: pelo tempo do atendimento e, depois, pelo prazo exigido pela legislação fiscal',
+    /** data de vigência desta versão da política */
+    effectiveDate: '[A DEFINIR] dd/mm/aaaa',
   },
 } as const;

@@ -425,3 +425,121 @@
   text-align: center;
   padding-inline: var(--space-4);
 }
+
+/* ---------- Política de privacidade (diálogo de leitura) ---------- */
+.policy-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-drawer) + 5);
+  display: grid;
+  place-items: end center;
+}
+.policy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  height: 94dvh;
+  background: var(--pink-50);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+  animation: sheet-up var(--dur-slow) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .policy-wrap {
+    place-items: center;
+  }
+  .policy {
+    height: min(88dvh, 860px);
+    border-radius: var(--radius-lg);
+  }
+}
+.policy__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.policy__title {
+  font-size: var(--fs-lg);
+  color: var(--burgundy);
+}
+.policy__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.policy__body > * + * {
+  margin-top: var(--space-3);
+}
+.policy__body h3 {
+  margin-top: var(--space-6);
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.policy__body strong {
+  color: var(--ink);
+}
+.policy__body ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.policy__body a {
+  color: var(--pink-700);
+  text-underline-offset: 3px;
+}
+.policy__lead {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+.policy__foot {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5) calc(var(--space-3) + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+.policy__note {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* aviso de privacidade no orçamento */
+.checkout__privacy {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.checkout__privacy svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--burgundy);
+}
+.link-btn {
+  display: inline;
+  padding: 0;
+  color: var(--pink-700);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
