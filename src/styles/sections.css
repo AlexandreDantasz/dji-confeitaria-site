@@ -69,9 +69,11 @@
   grid-template-rows: auto 1fr;
   align-content: start;
   gap: var(--space-3);
+  min-width: 0;
 }
 .card__media {
   position: relative;
+  width: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-lg);
   display: grid;
@@ -106,6 +108,7 @@
   grid-template-rows: auto auto 1fr;
   gap: 4px;
   padding-inline: 4px;
+  min-width: 0;
 }
 .card__name {
   font-size: var(--fs-lg);
@@ -132,16 +135,24 @@
   position: relative;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   align-self: end;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   margin-top: var(--space-2);
+  min-width: 0;
+}
+.card__foot .btn {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .card__price {
   font-weight: var(--fw-bold);
   color: var(--burgundy);
   line-height: 1.2;
+  white-space: nowrap;
 }
 .card__price small {
   display: block;

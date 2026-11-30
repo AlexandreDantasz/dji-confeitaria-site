@@ -14,7 +14,7 @@ export function ProductGrid() {
     <section id="catalogo" className="section catalog" aria-labelledby="catalog-title">
       <div className="container">
         <header className="section__head">
-          <h2 id="catalog-title" className="section__title">Título de exemplo</h2>
+          <h2 id="catalog-title" className="section__title">Nosso Catálogo</h2>
         </header>
         <CategoryFilter value={category} onChange={setCategory} />
         <p className="sr-only" aria-live="polite">{`${products.length} produtos exibidos`}</p>

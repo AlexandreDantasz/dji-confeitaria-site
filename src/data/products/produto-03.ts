@@ -1,42 +1,46 @@
 import type { Product } from '../../types/product';
 import { demoMessageField, demoNotesField, demoPackagingField, demoSizeField, demoTopperField } from './_demo-fields';
 
-/** ⚠️ PRODUTO DEMONSTRATIVO — dados de exemplo. */
+/**
+ * ⚠️ PRODUTO DEMONSTRATIVO — preços, ingredientes e alergênicos são EXEMPLOS.
+ * Foto real extraída do Instagram @djiconfeitaria (post DgAH-_tRWoh).
+ */
 const product: Product = {
   id: 'produto-03',
-  slug: 'bolo-pistache-demo',
-  name: 'Pistache',
-  headline: 'Delicado na cor, marcante no sabor.',
-  subheadline: 'Um bolo sereno, para celebrações que pedem elegância.',
+  slug: 'bolo-chocolate-brownie-morango',
+  name: 'Chocolate, Brownie & Morango',
+  headline: 'Cobertura de chocolate, pedaços de brownie e morangos.',
+  subheadline: 'Camadas intensas de chocolate com brownie macio e o frescor do morango no topo.',
   categoryId: 'bolos',
-  occasionIds: ['casamento', 'presente'],
+  occasionIds: ['aniversario', 'presente', 'corporativo'],
   collectionIds: ['assinatura'],
-  shortDescription: 'Creme de pistache entre camadas leves.',
+  shortDescription: 'Bolo com cobertura generosa de chocolate, brownie e morangos.',
   sensoryDescription: [
-    'O verde suave anuncia um sabor que se revela devagar: amendoado, cremoso, sem pressa.',
-    'Feito para mesas bonitas e momentos em que cada detalhe importa.',
+    'Uma cobertura generosa de chocolate brilhante que escorre delicadamente pelas laterais espatuladas e abraça pedaços macios de brownie.',
+    'No centro, morangos partidos trazem frescor e contraste para equilibrar a intensidade do cacau em cada fatia.',
   ],
-  flavorNotes: ['Amendoado', 'Suave', 'Levemente salgado'],
-  textureNotes: ['Creme denso', 'Massa leve'],
-  ingredients: ['[EXEMPLO] Massa clara', '[EXEMPLO] Creme de pistache'],
-  allergens: ['[EXEMPLO] Contém glúten, leite, ovos e castanhas'],
-  occasions: ['Casamentos', 'Presentes', 'Datas especiais'],
-  highlights: ['[EXEMPLO] Diferencial a confirmar pela confeitaria'],
-  emotionalBenefits: ['Sofisticação', 'Presentear com cuidado'],
-  basePrice: 15500,
-  customizationIntro: 'Escolha os detalhes desse momento.',
+  flavorNotes: ['Chocolate intenso', 'Brownie', 'Morango'],
+  textureNotes: ['Cobertura cremosa', 'Pedaços de brownie', 'Massa macia'],
+  ingredients: ['[EXEMPLO] Massa a confirmar', '[EXEMPLO] Cobertura de chocolate', '[EXEMPLO] Brownie e morangos'],
+  allergens: ['[EXEMPLO] Contém glúten, leite e ovos'],
+  occasions: ['Aniversários', 'Comemorações', 'Presentes especiais'],
+  highlights: [],
+  emotionalBenefits: ['Celebrar com quem você ama', 'Protagonista da mesa'],
+  basePrice: 14500,
+  customizationIntro: 'Escolha o tamanho e os detalhes para a sua comemoração.',
   customization: [
-    demoSizeField([0, 7500, 14000]),
+    demoSizeField([0, 6500, 12000]),
     {
-      id: 'decoracao',
-      label: 'Decoração',
+      id: 'recheio',
+      label: 'Recheio',
+      helper: 'Escolha a combinação interna do seu bolo.',
       type: 'single',
       group: 'personalize',
       required: true,
       choices: [
-        { id: 'minimalista', label: 'Minimalista', isDefault: true },
-        { id: 'pistache-triturado', label: 'Pistache triturado nas laterais', priceDelta: 2500 },
-        { id: 'tematica', label: 'Temática', priceMode: 'on-request', description: 'Descreva o tema nas observações' },
+        { id: 'brigadeiro', label: 'Brigadeiro cremoso', isDefault: true },
+        { id: 'ninho-morango', label: 'Creme com morangos', priceDelta: 1500 },
+        { id: 'duo', label: 'Duo chocolate & creme branco', priceDelta: 1500 },
       ],
     },
     demoMessageField,
@@ -45,10 +49,12 @@ const product: Product = {
     demoNotesField,
   ],
   media: {
-    main: 'assets/products/produto-03/main.svg',
-    alt: 'Ilustração demonstrativa de bolo de pistache com creme verde suave',
-    width: 800,
-    height: 800,
+    main: 'assets/products/produto-03/main.webp',
+    alt: 'Bolo redondo espatulado em branco com cobertura drip de chocolate escuro, decorado com rosetas, pedaços de brownie e morangos no topo',
+    width: 1200,
+    height: 1600,
+    hasBackground: true,
+    focus: { x: 0.5, y: 0.48 },
     fallback: 'assets/brand/fallback-product.svg',
   },
   animation: {
@@ -64,15 +70,15 @@ const product: Product = {
     poster: null,
     recommendedResolution: '1080x1080',
   },
-  palette: { bg: '#CFE0BE', bgDeep: '#A9C493', ink: '#24391A', accent: '#6E9A4F' },
+  palette: { bg: '#3E2219', bgDeep: '#1F0F0A', ink: '#FFF3EB', accent: '#D3094F' },
   availability: 'available',
   status: 'published',
   order: 3,
-  featured: false, // volta ao carrossel quando houver vídeo/foto real
-  relatedIds: ['produto-04'],
+  featured: true,
+  relatedIds: ['produto-07', 'produto-08', 'produto-04'],
   seo: {
-    title: 'Bolo de Pistache (exemplo)',
-    description: 'Bolo de pistache personalizado. Monte seu orçamento e envie pelo WhatsApp.',
+    title: 'Bolo de Chocolate com Brownie e Morangos | DJI Confeitaria',
+    description: 'Bolo personalizado com cobertura de chocolate, pedaços de brownie e morangos. Monte seu orçamento e peça pelo WhatsApp.',
   },
   isDemo: true,
 };
