@@ -54,7 +54,10 @@ export const ProductSlide = forwardRef<HTMLElement, Props>(function ProductSlide
             decoding={eager ? 'sync' : 'async'}
           />
         )}
-        <h2 className="slide__name">{product.name}</h2>
+        {/* --name-chars: o tamanho da fonte encolhe com nomes longos para não cobrir o produto (ver hero.css) */}
+        <h2 className="slide__name" style={{ '--name-chars': product.name.length } as React.CSSProperties}>
+          {product.name}
+        </h2>
         <div className="slide__product">
           {!product.media.hasBackground && (
             <>

@@ -177,9 +177,15 @@
   display: grid;
   gap: var(--space-1);
   align-content: start;
+  min-width: 0;
+  /* o título mede a própria coluna: no desktop ela é estreita e "Confraternizações" invadia as placas */
+  container-type: inline-size;
 }
 .occasion__title {
-  font-size: var(--fs-xl);
+  /* ~10,5em é a largura de uma palavra de 17 letras na Sora display: cabe inteira na coluna */
+  font-size: min(var(--fs-xl), 9.5cqi);
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-weight: var(--fw-display);
   letter-spacing: var(--tracking-display);
   line-height: 1.05;
@@ -208,12 +214,15 @@
 .occasion__items > li {
   scroll-snap-align: start;
 }
-@media (min-width: 768px) {
+/* título ao lado das placas só quando a coluna comporta o título em tamanho legível (tablet: título em cima) */
+@media (min-width: 1024px) {
   .occasion {
-    grid-template-columns: minmax(180px, 1fr) 3fr;
+    grid-template-columns: minmax(220px, 1fr) 3fr;
     gap: var(--space-6);
     align-items: start;
   }
+}
+@media (min-width: 768px) {
   /* desktop: continua faixa (sem órfãos nem linhas meio vazias); ~4 placas visíveis, o resto rola */
   .occasion__items {
     /* 4,3 placas por largura: com mais de 4, a próxima aparece cortada na borda e convida a rolar */
